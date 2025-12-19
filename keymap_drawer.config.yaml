@@ -1,2 +1,4 @@
 draw_config:
   separate_combo_diagrams: false
+  combo_w: 18
+  combo_h: 18
