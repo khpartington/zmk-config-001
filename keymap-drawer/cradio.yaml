@@ -11,17 +11,17 @@ layers:
   - U
   - Y
   - ;
-  - A
-  - R
-  - S
-  - T
+  - {t: A, h: LGUI}
+  - {t: R, h: LALT}
+  - {t: S, h: LCTRL}
+  - {t: T, h: LSHFT}
   - D
   - H
-  - N
-  - E
-  - I
-  - O
-  - {t: Z, h: LCTRL}
+  - {t: N, h: RSHFT}
+  - {t: E, h: RCTRL}
+  - {t: I, h: RALT}
+  - {t: O, h: RGUI}
+  - Z
   - X
   - C
   - V
@@ -30,11 +30,46 @@ layers:
   - M
   - ','
   - .
-  - {t: /, h: RCTRL}
-  - num_fn
+  - /
+  - {t: ESC, h: nav}
+  - {t: SPACE, h: num_fn}
+  - {t: BSPC, h: sym}
+  - {t: RET, h: sys}
+  nav:
+  - TAB
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - INS
+  - HOME
+  - PG DN
+  - PG UP
+  - END
+  - LGUI
+  - LALT
+  - LCTRL
+  - LSHFT
+  - {t: ▽, type: trans}
+  - LEFT
+  - DOWN
+  - UP
+  - RIGHT
+  - RET
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - DEL
+  - BSPC
+  - TAB
+  - ESC
+  - {t: ▽, type: trans}
+  - {type: held}
   - SPACE
   - BSPC
-  - sym
+  - RET
   num_fn:
   - F1
   - F2
@@ -66,10 +101,10 @@ layers:
   - UP
   - RIGHT
   - RET
+  - {t: ▽, type: trans}
   - {type: held}
-  - LSHFT
+  - BSPC
   - RET
-  - sys
   sym:
   - '`'
   - ''''
@@ -101,10 +136,10 @@ layers:
   - ESC
   - TAB
   - DEL
-  - sys
-  - LSHFT
   - {t: ▽, type: trans}
+  - LSHFT
   - {type: held}
+  - {t: ▽, type: trans}
   sys:
   - {t: BT, h: '0'}
   - {t: BT, h: '1'}
@@ -136,7 +171,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {type: held}
