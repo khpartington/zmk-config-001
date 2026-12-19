@@ -3,40 +3,62 @@
 #include <dt-bindings/zmk/bt.h>
 
 / {
+    behaviors {
+        /* Tuned Home-Row Mods so fast typing never misfires Ctrl/Shift */
+        hrm: home_row_mods {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <150>;
+            bindings = <&kp>, <&kp>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
-        /* Layer 0: Standard Colemak with Ctrl on bottom-left (Z) and bottom-right (/) */
+        /* Layer 0: Standard Colemak + Home-Row Mods + 4 Thumb Functions */
         default_layer {
             bindings = <
-                &kp Q        &kp W  &kp F  &kp P     &kp G        &kp J    &kp L  &kp U     &kp Y   &kp SEMI
-                &kp A        &kp R  &kp S  &kp T     &kp D        &kp H    &kp N  &kp E     &kp I   &kp O
-                &mt LCTRL Z  &kp X  &kp C  &kp V     &kp B        &kp K    &kp M  &kp COMMA &kp DOT &mt RCTRL FSLH
-                                           &mo 1     &kp SPACE    &kp BSPC &mo 2
+                &kp Q        &kp W        &kp F         &kp P         &kp G          &kp J        &kp L         &kp U         &kp Y        &kp SEMI
+                &hrm LGUI A  &hrm LALT R  &hrm LCTRL S  &hrm LSHFT T  &kp D          &kp H        &hrm RSHFT N  &hrm RCTRL E  &hrm RALT I  &hrm RGUI O
+                &kp Z        &kp X        &kp C         &kp V         &kp B          &kp K        &kp M         &kp COMMA     &kp DOT      &kp FSLH
+                                                        &lt 1 ESC     &lt 2 SPACE    &lt 3 BSPC   &lt 4 RET
             >;
         };
 
-        /* Layer 1 (Hold Left Outer Thumb): F1-F10 on top row, Numbers 1-0 on home row */
+        /* Layer 1 (Hold Left Outer Thumb): Navigation, Arrows, Home, End, Insert, Enter */
+        nav_layer {
+            bindings = <
+                &kp TAB   &trans    &trans     &trans     &trans       &kp INS   &kp HOME   &kp PG_DN  &kp PG_UP  &kp END
+                &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &trans       &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &kp RET
+                &trans    &trans    &trans     &trans     &trans       &kp DEL   &kp BSPC   &kp TAB    &kp ESC    &trans
+                                               &trans     &kp SPACE    &kp BSPC  &kp RET
+            >;
+        };
+
+        /* Layer 2 (Hold Left Inner Thumb): F1-F10 (Top) & Numbers 1-0 (Home) */
         num_fn_layer {
             bindings = <
                 &kp F1   &kp F2   &kp F3   &kp F4   &kp F5       &kp F6   &kp F7   &kp F8 &kp F9    &kp F10
                 &kp N1   &kp N2   &kp N3   &kp N4   &kp N5       &kp N6   &kp N7   &kp N8 &kp N9    &kp N0
                 &kp F11  &kp F12  &kp TAB  &kp ESC  &kp DEL      &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp RET
-                                           &trans   &kp LSHFT    &kp RET  &mo 3
+                                           &trans   &trans       &kp BSPC &kp RET
             >;
         };
 
-        /* Layer 2 (Hold Right Outer Thumb): Symbols on home row */
+        /* Layer 3 (Hold Right Inner Thumb): Symbols on Home Row */
         sym_layer {
             bindings = <
                 &kp GRAVE  &kp SQT   &kp DQT   &kp LBKT  &kp RBKT     &kp MINUS &kp EQUAL &kp BSLH  &kp PIPE  &kp TILDE
                 &kp EXCL   &kp AT    &kp HASH  &kp DLLR  &kp PRCNT    &kp CARET &kp AMPS  &kp ASTRK &kp LPAR  &kp RPAR
                 &kp LCTRL  &kp LALT  &kp LGUI  &kp LBRC  &kp RBRC     &kp UNDER &kp PLUS  &kp ESC   &kp TAB   &kp DEL
-                                               &mo 3     &kp LSHFT    &trans    &trans
+                                               &trans    &kp LSHFT    &trans    &trans
             >;
         };
 
-        /* Layer 3 (Hold Both Outer Thumbs): Bluetooth & Bootloader */
+        /* Layer 4 (Hold Right Outer Thumb): Bluetooth & Bootloader */
         sys_layer {
             bindings = <
                 &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_CLR &bootloader    &bootloader &trans &trans &trans &trans
